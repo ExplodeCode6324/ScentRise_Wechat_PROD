@@ -1,5 +1,14 @@
 # 后端发布基线、记录及回退入口
 
+## 2026-12-29 生效的合仓安排
+
+Master 确认 [PR #21](https://github.com/ExplodeCode6324/ScentRise_Wechat_PROD/pull/21) 以 `master` 为目标。云托管已启用推送到 `master` 时触发。#21 包含下文 B、G 和 #16 候选的祖先提交。使用合并提交保留来源，统一跑完整 CI，按 #3 跟踪验收。客户端位于 `frontend/`，独立办理体验和发布。后续开发从已核验的 `master` 合并提交起步。
+
+原部署分支指向 B。若本次上线需要回退，优先恢复上次核验的云端版本及配置。旧 `master` 缺少 B 的业务改动，直接整批撤销合并会带回更早的服务代码。
+
+## 2026-10-28 原候选记录
+
+以下状态和分支顺序保留供历史追溯。当前以本页上方安排及 #3 为准。
 Issue：https://github.com/ExplodeCode6324/ScentRise_Wechat_PROD/issues/4
 
 状态：候选实现待审；master、生产发布来源、分支保护及线上配置均未切换。
