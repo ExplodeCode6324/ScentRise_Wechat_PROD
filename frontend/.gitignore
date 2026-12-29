@@ -1,0 +1,13 @@
+# Track only client sources, project settings and checks.
+/*
+!/.gitignore
+!/project.config.json
+!/miniprogram/
+!/tools/
+/tools/*
+!/tools/check-frontend.cjs
+node_modules/
+miniprogram_npm/
+project.private.config.json
+*.log
+!/.gitattributes

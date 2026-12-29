@@ -1,0 +1,73 @@
+<!-- 搜索框 -->
+<van-search
+  value="{{keyword}}"
+  placeholder="输入产品名称或型号"
+  shape="round"
+  bind:search="onSearch"
+  bind:clear="onClearSearch"
+/>
+
+<!-- 主体区域：左分类 + 右产品 -->
+<view class="products-body">
+  <!-- 左侧分类栏 -->
+  <scroll-view class="category-sidebar" scroll-y>
+    <block wx:for="{{categories}}" wx:key="id">
+      <view
+        class="category-item {{categoryId === item.id ? 'active' : ''}}"
+        bindtap="onCategoryChange"
+        data-id="{{item.id}}"
+      >
+        <text>{{item.name}}</text>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- 右侧产品列表 -->
+  <scroll-view
+    class="product-list"
+    scroll-y
+    bindscrolltolower="onLoadMore"
+    lower-threshold="100"
+  >
+    <block wx:for="{{products}}" wx:key="id">
+      <view
+        class="product-card card"
+        bindtap="onProductTap"
+        data-id="{{item.id}}"
+      >
+        <image
+          wx:if="{{item.productImage}}"
+          src="{{item.productImage}}"
+          mode="aspectFill"
+          class="product-thumb"
+        />
+        <image
+          wx:else
+          src="/assets/placeholder.png"
+          mode="aspectFill"
+          class="product-thumb"
+        />
+        <view class="product-info">
+          <text class="product-name">{{item.productName}}</text>
+          <text class="product-english-name" wx:if="{{item.productEnglishName}}">{{item.productEnglishName}}</text>
+          <text class="product-model text-secondary">{{item.productModel}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 加载中 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <text class="text-weak">加载中...</text>
+    </view>
+
+    <!-- 无更多 -->
+    <view class="loading-more" wx:if="{{!loading && products.length && !hasMore}}">
+      <text class="text-weak">没有更多了</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{!loading && !products.length}}">
+      <text class="text-weak">暂无产品</text>
+    </view>
+  </scroll-view>
+</view>

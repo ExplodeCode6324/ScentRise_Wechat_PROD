@@ -1,0 +1,93 @@
+<!-- 图片轮播 -->
+<view class="swiper-wrap" wx:if="{{images.length}}">
+  <swiper indicator-dots indicator-active-color="#EF8E00">
+    <block wx:for="{{images}}" wx:key="imageUrl">
+      <swiper-item>
+        <image
+          src="{{item.imageUrl}}"
+          mode="aspectFill"
+          class="swiper-image"
+          bindtap="onPreviewImage"
+          data-url="{{item.imageUrl}}"
+        />
+      </swiper-item>
+    </block>
+  </swiper>
+</view>
+
+<!-- 产品信息 -->
+<view class="product-info" wx:if="{{product.productName}}">
+  <text class="product-name text-primary">{{product.productName}}</text>
+  <text class="product-english-name" wx:if="{{product.productEnglishName}}">{{product.productEnglishName}}</text>
+
+  <!-- 产品编号区域（含分隔线，productModel 为空时整体隐藏） -->
+  <block wx:if="{{product.productModel}}">
+    <view class="info-divider"></view>
+    <view class="model-row">
+      <text class="model-label">产品编号</text>
+      <text class="model-value">{{product.productModel}}</text>
+    </view>
+    <view class="info-divider"></view>
+  </block>
+
+  <!-- 标签分组 -->
+  <view class="tag-section" wx:if="{{seriesTags.length || appTags.length}}">
+    <!-- 产品系列标签 -->
+    <view class="tag-group" wx:if="{{seriesTags.length}}">
+      <text class="tag-group-label">产品系列</text>
+      <view class="tag-row">
+        <block wx:for="{{seriesTags}}" wx:key="id">
+          <view class="tag tag-series" bindtap="onTagTap" data-name="{{item.name}}">{{item.name}}</view>
+        </block>
+      </view>
+    </view>
+    <!-- 分隔线 -->
+    <view class="tag-divider" wx:if="{{seriesTags.length && appTags.length}}"></view>
+    <!-- 适用范围标签 -->
+    <view class="tag-group" wx:if="{{appTags.length}}">
+      <text class="tag-group-label">适用范围</text>
+      <view class="tag-row">
+        <block wx:for="{{appTags}}" wx:key="id">
+          <view class="tag tag-app" bindtap="onTagTap" data-name="{{item.name}}">{{item.name}}</view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 产品描述 -->
+  <view class="info-row" wx:if="{{product.productDesc}}">
+    <text class="product-desc">{{product.productDesc}}</text>
+  </view>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="bottom-bar">
+  <button class="btn-share" open-type="share">转发</button>
+  <button class="btn-consult" bindtap="onConsult">咨询</button>
+</view>
+
+<!-- 咨询 ActionSheet -->
+<van-action-sheet
+  show="{{showActionSheet}}"
+  actions="{{actions}}"
+  bind:close="onCloseActionSheet"
+  bind:select="onSelectAction"
+/>
+
+<!-- 二维码弹窗 -->
+<van-popup
+  show="{{showQrPopup}}"
+  bind:close="onCloseQrPopup"
+  round
+  custom-style="background-color:#FFFFFF; border-radius:12px;"
+>
+  <view class="qr-popup">
+    <image
+      wx:if="{{companyInfo.wechatQr}}"
+      src="{{companyInfo.wechatQr}}"
+      mode="aspectFit"
+      class="qr-image"
+    />
+    <text class="qr-text">扫码添加微信</text>
+  </view>
+</van-popup>

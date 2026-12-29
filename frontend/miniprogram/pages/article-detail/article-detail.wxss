@@ -1,0 +1,39 @@
+.article-title {
+  display: block;
+  padding: 16px 24px 0;
+  font-size: 24px;
+  font-weight: bold;
+  color: #2C2C2C;
+  line-height: 1.4;
+}
+
+.article-meta {
+  display: block;
+  padding: 0 24px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.cover-wrap {
+  margin: 20px;
+  border: 1px solid #E8D5C0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.cover-image {
+  width: 100%;
+  display: block;
+}
+
+.article-content {
+  padding: 16px 24px 24px;
+  font-size: 16px;
+  color: #2C2C2C;
+  line-height: 1.8;
+}
+
+.article-content rich-text {
+  width: 100%;
+}

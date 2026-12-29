@@ -1,0 +1,55 @@
+/* 封面图 */
+.cover-image {
+  width: 100%;
+}
+
+/* 描述 */
+.collection-desc {
+  padding: 12px 16px;
+  font-size: 16px;
+  color: #2C2C2C;
+  line-height: 1.6;
+}
+
+/* 产品列表 */
+.product-list {
+  padding: 10px 16px;
+}
+
+.product-card {
+  display: flex;
+  align-items: center;
+}
+
+.product-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.product-info {
+  flex: 1;
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.product-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #2C2C2C;
+  line-height: 1.4;
+}
+
+.product-model {
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* 空状态 */
+.empty {
+  padding: 80px 0;
+  text-align: center;
+}

@@ -1,0 +1,45 @@
+<!-- 封面图 -->
+<image
+  wx:if="{{collection.coverImage}}"
+  src="{{collection.coverImage}}"
+  mode="widthFix"
+  class="cover-image"
+/>
+
+<!-- 合集描述 -->
+<view class="collection-desc" wx:if="{{collection.description}}">
+  <text>{{collection.description}}</text>
+</view>
+
+<!-- 产品列表 -->
+<view class="product-list">
+  <block wx:for="{{collection.products}}" wx:key="id">
+    <view
+      class="product-card card"
+      bindtap="onProductTap"
+      data-id="{{item.id}}"
+    >
+      <image
+        wx:if="{{item.productImage}}"
+        src="{{item.productImage}}"
+        mode="aspectFill"
+        class="product-thumb"
+      />
+      <image
+        wx:else
+        src="/assets/placeholder.png"
+        mode="aspectFill"
+        class="product-thumb"
+      />
+      <view class="product-info">
+        <text class="product-name">{{item.productName}}</text>
+        <text class="product-model text-secondary">{{item.productModel}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{!collection.products || !collection.products.length}}">
+    <text class="text-weak">暂无产品</text>
+  </view>
+</view>

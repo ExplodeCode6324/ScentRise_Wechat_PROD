@@ -1,0 +1,57 @@
+/* 文章列表 */
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.article-list {
+  flex: 1;
+  height: 0;
+  padding: 12px 16px;
+  box-sizing: border-box;
+}
+
+.article-card {
+  display: flex;
+  align-items: center;
+}
+
+.article-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.article-info {
+  flex: 1;
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.article-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #2C2C2C;
+  line-height: 1.4;
+}
+
+.article-meta {
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* 加载更多 */
+.loading-more {
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* 空状态 */
+.empty {
+  padding: 100px 0;
+  text-align: center;
+}

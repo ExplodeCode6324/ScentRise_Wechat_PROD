@@ -1,0 +1,87 @@
+<!-- 搜索框 -->
+<van-search
+  value="{{keyword}}"
+  placeholder="输入产品名称或型号"
+  shape="round"
+  bind:search="onSearch"
+/>
+
+<!-- 轮播图 -->
+<view class="swiper-wrap" wx:if="{{swiperList.length}}">
+  <swiper
+    autoplay
+    interval="3000"
+    circular
+    indicator-dots
+    indicator-color="rgba(255,255,255,0.5)"
+    indicator-active-color="#EF8E00"
+  >
+    <block wx:for="{{swiperList}}" wx:key="id">
+      <swiper-item>
+        <view class="swiper-item" bindtap="onSwiperTap" data-id="{{item.id}}">
+          <image src="{{item.coverImage}}" mode="aspectFill" class="swiper-image" />
+          <view class="swiper-cover">
+            <text class="swiper-title">{{item.name}}</text>
+          </view>
+        </view>
+      </swiper-item>
+    </block>
+  </swiper>
+</view>
+
+<!-- 分类宫格 -->
+<view class="category-section" wx:if="{{seriesTags.length}}">
+  <view class="section-title">产品系列</view>
+  <view class="category-grid">
+    <block wx:for="{{seriesTags}}" wx:key="id">
+      <view
+        class="category-item"
+        bindtap="onTagTap"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+      >
+        <image
+          wx:if="{{item.icon}}"
+          src="{{item.icon}}"
+          mode="aspectFit"
+          class="category-icon"
+        />
+        <view wx:else class="category-icon-placeholder">
+          <image src="/assets/placeholder.png" mode="aspectFit" class="category-icon" />
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </block>
+  </view>
+</view>
+
+<!-- 适用范围宫格 -->
+<view class="category-section" wx:if="{{appTags.length}}">
+  <view class="section-title">适用范围</view>
+  <view class="category-grid">
+    <block wx:for="{{appTags}}" wx:key="id">
+      <view
+        class="category-item"
+        bindtap="onTagTap"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+      >
+        <image
+          wx:if="{{item.icon}}"
+          src="{{item.icon}}"
+          mode="aspectFit"
+          class="category-icon"
+        />
+        <view wx:else class="category-icon-placeholder">
+          <image src="/assets/placeholder.png" mode="aspectFit" class="category-icon" />
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </block>
+  </view>
+</view>
+
+<!-- 无数据 -->
+<view class="empty" wx:if="{{!loading && !swiperList.length && !seriesTags.length && !appTags.length}}">
+  <text class="text-weak">暂无内容</text>
+</view>

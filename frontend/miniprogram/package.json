@@ -1,0 +1,9 @@
+{
+  "name": "scentrise-miniprogram",
+  "version": "1.0.0",
+  "description": "ScentRise 香精展示小程序",
+  "main": "app.js",
+  "dependencies": {
+    "@vant/weapp": "^1.11.7"
+  }
+}
