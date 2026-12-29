@@ -1,0 +1,90 @@
+<scroll-view scroll-y class="about-page">
+  <!-- Logo 区 -->
+  <view class="logo-section">
+    <image
+      wx:if="{{company.logo}}"
+      src="{{company.logo}}"
+      mode="aspectFit"
+      class="logo"
+      bindtap="onPreviewLogo"
+    />
+    <image
+      wx:else
+      src="/assets/placeholder.png"
+      mode="aspectFit"
+      class="logo placeholder-logo"
+    />
+    <text class="company-name">{{company.name}}</text>
+  </view>
+
+  <!-- 公司简介 -->
+  <view class="intro-section" wx:if="{{company.intro}}">
+    <text class="intro-text">{{company.intro}}</text>
+  </view>
+
+  <!-- 信息列表 -->
+  <view class="info-list">
+    <!-- 联系电话 -->
+    <view class="info-item" wx:if="{{company.phone}}" bindtap="onCallPhone">
+      <text class="info-label">联系电话</text>
+      <text class="info-value text-secondary">{{company.phone}}</text>
+    </view>
+
+    <!-- 微信 -->
+    <view class="info-item" wx:if="{{company.wechatId}}">
+      <text class="info-label">微信</text>
+      <text class="info-value text-secondary">{{company.wechatId}}</text>
+    </view>
+
+    <!-- 查看二维码 -->
+    <view class="qr-btn-row" wx:if="{{company.wechatQr}}">
+      <button class="qr-btn" bindtap="onShowQr">查看微信二维码</button>
+    </view>
+
+    <!-- 邮箱 -->
+    <view class="info-item" wx:if="{{company.email}}" bindtap="onCopyEmail">
+      <text class="info-label">邮箱</text>
+      <text class="info-value text-secondary">{{company.email}}</text>
+    </view>
+
+    <!-- 地址 -->
+    <view class="info-item" wx:if="{{company.address}}" bindtap="onCopyAddress">
+      <text class="info-label">地址</text>
+      <text class="info-value text-secondary">{{company.address}}</text>
+    </view>
+
+    <!-- 营业时间 -->
+    <view class="info-item" wx:if="{{company.businessHours}}">
+      <text class="info-label">营业时间</text>
+      <text class="info-value text-secondary">{{company.businessHours}}</text>
+    </view>
+  </view>
+
+  <!-- 公司实景图 -->
+  <view class="company-image-wrap" wx:if="{{company.companyImage}}">
+    <image
+      src="{{company.companyImage}}"
+      mode="widthFix"
+      class="company-image"
+      bindtap="onPreviewCompanyImage"
+    />
+  </view>
+</scroll-view>
+
+<!-- 二维码弹窗 -->
+<van-popup
+  show="{{showQrPopup}}"
+  bind:close="onCloseQrPopup"
+  round
+  custom-style="background-color:#FFFFFF; border-radius:12px;"
+>
+  <view class="qr-popup">
+    <image
+      wx:if="{{company.wechatQr}}"
+      src="{{company.wechatQr}}"
+      mode="aspectFit"
+      class="qr-image"
+    />
+    <text class="qr-text">扫码添加微信</text>
+  </view>
+</van-popup>

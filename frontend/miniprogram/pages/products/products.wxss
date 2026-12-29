@@ -1,0 +1,98 @@
+/* 产品页整体 */
+page {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 主体区 */
+.products-body {
+  display: flex;
+  flex: 1;
+  height: 0;
+}
+
+/* 左侧分类栏 */
+.category-sidebar {
+  width: 200rpx;
+  background-color: #FFFFFF;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.category-sidebar .category-item {
+  padding: 14px 16px;
+  font-size: 16px;
+  color: #8B7355;
+  border-left: 3px solid transparent;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.category-sidebar .category-item.active {
+  border-left-color: #EF8E00;
+  background-color: #FFF3E0;
+  color: #EF8E00;
+  font-weight: bold;
+}
+
+/* 右侧产品列表 */
+.product-list {
+  flex: 1;
+  height: 100%;
+  padding: 10px;
+  background-color: #FDF8F3;
+}
+
+.product-card {
+  display: flex;
+  align-items: center;
+}
+
+.product-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.product-info {
+  flex: 1;
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.product-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #2C2C2C;
+  line-height: 1.4;
+}
+
+.product-english-name {
+  font-size: 13px;
+  color: #8B7355;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.product-model {
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* 加载更多 */
+.loading-more {
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* 空状态 */
+.empty {
+  padding: 80px 0;
+  text-align: center;
+}

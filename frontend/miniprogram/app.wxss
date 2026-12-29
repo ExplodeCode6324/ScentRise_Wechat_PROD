@@ -1,0 +1,31 @@
+/* 页面底色 */
+page {
+  background-color: #FDF8F3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #2C2C2C;
+  font-size: 16px;
+}
+
+/* 公共卡片 */
+.card {
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+/* 主色文字 */
+.text-primary {
+  color: #EF8E00;
+}
+
+/* 辅色文字 */
+.text-secondary {
+  color: #8B7355;
+}
+
+/* 弱色文字 */
+.text-weak {
+  color: #BFBFBF;
+}

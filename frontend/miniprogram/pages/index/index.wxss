@@ -1,0 +1,100 @@
+/* 搜索框外层 */
+page {
+  padding-bottom: 0;
+}
+
+/* 轮播区 */
+.swiper-wrap {
+  width: 100%;
+}
+
+.swiper-wrap swiper {
+  height: 350rpx;
+}
+
+.swiper-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-image {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-cover {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px 16px;
+}
+
+.swiper-title {
+  color: #FFFFFF;
+  font-size: 16px;
+}
+
+/* 分类宫格 */
+.category-section {
+  padding: 20px 12px;
+}
+
+.category-section .section-title {
+  font-size: 15px;
+  color: #8B7355;
+  font-weight: bold;
+  padding: 0 4px 8px;
+}
+
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.category-item {
+  width: 33.33%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.category-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background-color: #FFF3E0;
+}
+
+.category-icon-placeholder {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background-color: #FFF3E0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.category-icon-placeholder .category-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.category-name {
+  font-size: 16px;
+  color: #2C2C2C;
+  margin-top: 8px;
+}
+
+/* 空状态 */
+.empty {
+  padding: 60px 0;
+  text-align: center;
+}

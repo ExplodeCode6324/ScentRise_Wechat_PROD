@@ -11,3 +11,5 @@ tests
 requirements-dev.txt
 *.sqlite
 *.sqlite3
+frontend/
+.github/

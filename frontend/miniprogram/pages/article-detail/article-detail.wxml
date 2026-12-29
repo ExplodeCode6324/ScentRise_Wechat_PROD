@@ -1,0 +1,19 @@
+<!-- 标题 -->
+<text class="article-title">{{article.title}}</text>
+
+<!-- 元信息 -->
+<text class="article-meta text-secondary">{{article.author}} / {{article.publishedAt}}</text>
+
+<!-- 封面图 -->
+<view class="cover-wrap" wx:if="{{article.coverImage}}">
+  <image
+    src="{{article.coverImage}}"
+    mode="widthFix"
+    class="cover-image"
+  />
+</view>
+
+<!-- 正文 -->
+<view class="article-content" wx:if="{{article.content}}">
+  <rich-text nodes="{{article.content}}"/>
+</view>

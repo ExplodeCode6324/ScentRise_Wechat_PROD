@@ -1,0 +1,29 @@
+name: Frontend CI
+on:
+  pull_request:
+    branches: [main, master, 'codex/issue-4-release-baseline-20261028']
+  push:
+    branches: [main, master, 'codex/issue-17-unified-20261229']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked frontend dependencies
+        run: npm ci --prefix miniprogram --ignore-scripts --no-audit
+      - name: Check JavaScript, JSON, page registration and tab assets
+        run: node tools/check-frontend.cjs
+      - name: Audit frontend dependencies
+        run: npm audit --prefix miniprogram --omit=dev --audit-level=high

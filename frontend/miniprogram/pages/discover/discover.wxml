@@ -1,0 +1,46 @@
+<scroll-view
+  class="article-list"
+  scroll-y
+  bindscrolltolower="onLoadMore"
+  lower-threshold="100"
+>
+  <block wx:for="{{articles}}" wx:key="id">
+    <view
+      class="article-card card"
+      bindtap="onArticleTap"
+      data-id="{{item.id}}"
+    >
+      <image
+        wx:if="{{item.coverImage}}"
+        src="{{item.coverImage}}"
+        mode="aspectFill"
+        class="article-thumb"
+      />
+      <image
+        wx:else
+        src="/assets/placeholder.png"
+        mode="aspectFill"
+        class="article-thumb"
+      />
+      <view class="article-info">
+        <text class="article-title">{{item.title}}</text>
+        <text class="article-meta text-secondary">{{item.author}} / {{item.publishedAt}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 加载中 -->
+  <view class="loading-more" wx:if="{{loading}}">
+    <text class="text-weak">加载中...</text>
+  </view>
+
+  <!-- 无更多 -->
+  <view class="loading-more" wx:if="{{!loading && articles.length && !hasMore}}">
+    <text class="text-weak">没有更多了</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{!loading && !articles.length}}">
+    <text class="text-weak">暂无内容</text>
+  </view>
+</scroll-view>
